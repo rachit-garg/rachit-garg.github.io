@@ -1,0 +1,121 @@
+---
+layout: default
+title: Rachit Garg · Senior Data Engineer
+---
+<div class="wrap">
+
+  <!-- ─── Hero ─────────────────────────────────────────── -->
+  <div class="hero">
+    <div>
+      <div class="eyebrow">$ whoami</div>
+      <h1>Hi, I'm Rachit.<br><span class="grad-text">I build data platforms<br>that think.</span></h1>
+      <p class="lead">Senior Data Engineer with 8 years of turning messy, high-volume data into reliable pipelines. Now bringing GenAI and agentic AI into data engineering.</p>
+      <div class="btns">
+        <a class="btn primary" href="{{ '/blog/' | relative_url }}">Read my blog →</a>
+        {% if site.resume != "" %}<a class="btn" href="{{ site.resume | relative_url }}">Résumé</a>{% endif %}
+        {% if site.linkedin != "" %}<a class="btn" href="https://www.linkedin.com/in/{{ site.linkedin }}">LinkedIn</a>{% endif %}
+        <a class="btn" href="https://github.com/{{ site.github }}">GitHub</a>
+        {% if site.email != "" %}<a class="btn" href="mailto:{{ site.email }}">Email me</a>{% endif %}
+      </div>
+      <div class="status"><span class="dot"></span> Senior Data Engineer @ MathCo · {{ site.location }}</div>
+    </div>
+    <div class="avatar-wrap"><img class="avatar" src="{{ site.avatar }}" alt="Photo of Rachit Garg"></div>
+  </div>
+
+  <!-- ─── About ────────────────────────────────────────── -->
+  <section id="about">
+    <div class="section-head"><h2><span class="num">01.</span>About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a data engineer who likes the unglamorous parts: the pipeline that runs at 3 a.m., the join that quietly duplicates rows, the job that takes 40 minutes when it should take four. For the last 8 years I've built and run ETL systems at scale, first on <strong>Apple's Payments ETL</strong> at TCS, then for five years on <strong>dunnhumby's Datahub team</strong>, which powers the Price &amp; Promotions data platform for global retailers.</p>
+        <p>Today I'm a <strong>Senior Data Engineer at MathCo</strong>. Alongside data work I'm going deep on <strong>GenAI and agentic AI</strong>: RAG, multi-agent systems, and using LLMs to make data platforms easier to run, debug and trust.</p>
+        <p>This site is where I write down what I learn, roughly every day. Expect Spark internals, pipeline design, interview-style deep dives and notes from building AI agents.</p>
+      </div>
+      <ul class="facts">
+        <li><span>role</span><span>Senior Data Engineer</span></li>
+        <li><span>company</span><span>MathCo</span></li>
+        <li><span>experience</span><span>8 years</span></li>
+        <li><span>core</span><span>Spark · Scala · Airflow · SQL</span></li>
+        <li><span>cloud</span><span>Azure (AKS, Storage, Key Vault)</span></li>
+        <li><span>exploring</span><span>RAG · Agents · LLMOps</span></li>
+        <li><span>based in</span><span>{{ site.location }}</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─── Experience ───────────────────────────────────── -->
+  <section id="experience">
+    <div class="section-head"><h2><span class="num">02.</span>Experience</h2></div>
+    <div class="timeline">
+      <div class="job current">
+        <div class="when">Nov 2026 – present</div>
+        <h3>Senior Data Engineer · MathCo</h3>
+        <ul><li>Building data and AI platforms for enterprise analytics clients.</li></ul>
+      </div>
+      <div class="job">
+        <div class="when">Oct 2021 – Oct 2026</div>
+        <h3>Senior Data Engineer · dunnhumby (Datahub)</h3>
+        <ul>
+          <li>Owned ETL pipelines for the <strong>Price &amp; Promotions data platform</strong> serving global retail clients.</li>
+          <li>Built and orchestrated Spark/Scala jobs with Airflow, and ran an Azure-hosted client stack (AKS, containers, Storage, Key Vault, PostgreSQL).</li>
+          <li>Onboarded and ramped up new engineers in a team of 8–10.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Before 2021</div>
+        <h3>Data Engineer · TCS (client: Apple)</h3>
+        <ul>
+          <li>Built Spark pipelines for <strong>Apple's Payments ETL</strong>, reading from HDFS/Hive.</li>
+          <li>Ran event-driven ingestion triggered by an upstream metadata service.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Projects ─────────────────────────────────────── -->
+  <section id="projects">
+    <div class="section-head"><h2><span class="num">03.</span>Projects</h2></div>
+    <div class="cards">
+      <div class="card">
+        <h3>🩺 Pipeline Doctor</h3>
+        <p>An ETL failure-triage agent. It reads a failed job's logs, retrieves similar past incidents with RAG, and uses multiple agents to work out the root cause and suggest a fix.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">LLMs</span><span class="chip cyan">RAG</span><span class="chip cyan">Multi-agent</span><span class="chip green">Vector DB</span></div>
+      </div>
+      <div class="card">
+        <h3>🎯 LLM-native Recommender</h3>
+        <p>A scaled-down, local take on a GenRec-style recommender: verbalised user history → small open LLM → catalogue-aware scoring head. A system-design study piece.</p>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip cyan">Open LLMs</span><span class="chip green">RecSys</span></div>
+      </div>
+      <div class="card">
+        <h3>🧰 Claude Code skills &amp; agents</h3>
+        <p>Custom skills, hooks and sub-agents for day-to-day engineering, including an SQL interview tutor and a stock-screener skill.</p>
+        <div class="chips"><span class="chip">Claude Code</span><span class="chip cyan">Agents</span><span class="chip green">Automation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Skills ───────────────────────────────────────── -->
+  <section id="skills">
+    <div class="section-head"><h2><span class="num">04.</span>Toolbox</h2></div>
+    <div class="skills">
+      <div><h4>Data engineering</h4><div class="chips"><span class="chip">Apache Spark</span><span class="chip">Scala</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Airflow</span><span class="chip">Hive / HDFS</span></div></div>
+      <div><h4>Cloud &amp; platform</h4><div class="chips"><span class="chip cyan">Azure</span><span class="chip cyan">AKS / Kubernetes</span><span class="chip cyan">Docker</span><span class="chip cyan">PostgreSQL</span><span class="chip cyan">Key Vault</span></div></div>
+      <div><h4>GenAI &amp; agents</h4><div class="chips"><span class="chip green">RAG</span><span class="chip green">Multi-agent systems</span><span class="chip green">Vector DBs</span><span class="chip green">LangChain</span><span class="chip green">Claude Code</span></div></div>
+    </div>
+  </section>
+
+  <!-- ─── Latest writing ───────────────────────────────── -->
+  <section id="writing">
+    <div class="section-head"><h2><span class="num">05.</span>Latest writing</h2><a href="{{ '/blog/' | relative_url }}">All posts →</a></div>
+    <ul class="post-list">
+      {% for post in site.posts limit:3 %}
+      <li class="post-item">
+        <div class="meta">{{ post.date | date: "%d %b %Y" }}{% for tag in post.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}</div>
+        <a class="title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <p>{{ post.description | default: post.excerpt | strip_html | truncate: 160 }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+</div>
