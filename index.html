@@ -8,7 +8,7 @@ title: Senior Data Engineer
   <div class="hero">
     <div>
       <div class="eyebrow">$ whoami</div>
-      <h1>Hi, I'm Rachit.<br><span class="grad-text">I build data platforms<br>that think.</span></h1>
+      <h1>Hi, I'm Rachit.<br>I build <mark>data platforms</mark><br>that <mark>think.</mark></h1>
       <p class="lead">Senior Data Engineer with 8 years of building and running batch data pipelines on Spark, Airflow, GCP and Kubernetes, for retail and payments data. Now bringing AI agents into how data teams build and ship.</p>
       <div class="btns">
         <a class="btn primary" href="{{ '/blog/' | relative_url }}">Read my blog →</a>
@@ -36,13 +36,15 @@ title: Senior Data Engineer
     <div class="stat"><b>20+</b><span>"Well Dunn" awards</span></div>
   </div>
 
+  <div class="pipe"><span>extract</span><i></i><a href="#about">01 about</a><i></i><a href="#experience">02 work</a><i></i><a href="#projects">03 projects</a><i></i><a href="#skills">04 toolbox</a><i></i><a href="#writing">06 writing</a><i></i><span>load</span></div>
+
   <!-- ─── About ────────────────────────────────────────── -->
   <section id="about">
     <div class="section-head"><h2><span class="num">01.</span>About</h2></div>
     <div class="about-grid">
       <div>
         <p>I'm a data engineer who likes the unglamorous parts: the pipeline that runs at 3 a.m., the file that arrives late or broken, the job that takes 90 minutes when it should take 30.</p>
-        <p>I spent five years at <strong>dunnhumby</strong> (the Tesco-owned customer data science company behind Clubcard) owning the <strong>Price &amp; Promotions data platform</strong> used by 10+ retailers. I moved it from standalone VMs to <strong>Kubernetes</strong> and built monitoring for every client pipeline. I also extended the data quality framework so a new client could be onboarded through config, with no code change. Before that I spent three years at <strong>TCS</strong> building Spark ETL for <strong>Apple's core Payments team</strong>.</p>
+        <p>I spent five years at dunnhumby (the Tesco-owned customer data science company behind Clubcard) owning the <strong>Price &amp; Promotions data platform</strong> used by 10+ retailers. I moved it from standalone VMs to <strong>Kubernetes</strong> and built monitoring for every client pipeline. I also extended the data quality framework so a new client could be onboarded through config, with no code change. Before that I spent three years at TCS building Spark ETL for Apple's core Payments team.</p>
         <p>Lately I've been reshaping <em>how</em> data teams work. I designed a <strong>spec-driven, AI-assisted workflow</strong> with Claude Code, MCP and multiple agents that my team adopted as its standard way of delivering. Today I'm a <strong>Senior Data Engineer at MathCo</strong>, and this site is where I write down what I learn.</p>
       </div>
       <ul class="facts">
@@ -168,36 +170,42 @@ title: Senior Data Engineer
 
 <script>
   /* Draws the dotted "universe" portrait from a 64x64 brightness grid (0-f per dot). */
-  (function () {
+  function drawAvatar() {
     var c = document.getElementById('avatar-canvas'); if (!c || !c.getContext) return;
     var rows = document.getElementById('avatar-grid').textContent.trim().split(/\s+/);
     var N = rows.length, S = c.width, ctx = c.getContext('2d'), cell = S / N;
-    ctx.fillStyle = '#070912'; ctx.fillRect(0, 0, S, S);
-    [[.15,.2,.55,'66,133,244',.38],[.85,.25,.5,'251,188,5',.28],[.8,.9,.5,'234,67,53',.2],[.12,.85,.45,'52,168,83',.22]].forEach(function (n) {
+    var paper = document.documentElement.getAttribute('data-theme') === 'paper';
+    ctx.shadowBlur = 0; ctx.clearRect(0, 0, S, S);
+    ctx.fillStyle = paper ? '#FAF8F2' : '#070912'; ctx.fillRect(0, 0, S, S);
+    if (paper) { ctx.fillStyle = '#FFE14D'; ctx.beginPath(); ctx.arc(S*0.56, S*0.52, S*0.40, 0, 7); ctx.fill(); }
+    (paper ? [] : [[.15,.2,.55,'66,133,244',.38],[.85,.25,.5,'251,188,5',.28],[.8,.9,.5,'234,67,53',.2],[.12,.85,.45,'52,168,83',.22]]).forEach(function (n) {
       var g = ctx.createRadialGradient(n[0]*S, n[1]*S, 0, n[0]*S, n[1]*S, n[2]*S);
       g.addColorStop(0, 'rgba(' + n[3] + ',' + n[4] + ')'); g.addColorStop(1, 'rgba(' + n[3] + ',0)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
     });
     var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     function val(j, i) { var r = rows[Math.min(N-1, j)]; return r ? parseInt(r.charAt(Math.min(N-1, i)), 16) || 0 : 0; }
-    for (var k = 0; k < 260; k++) {
+    for (var k = 0; k < (paper ? 0 : 260); k++) {
       var sx = rnd() * S, sy = rnd() * S, b = Math.pow(rnd(), 3);
       if (val(Math.floor(sy / cell), Math.floor(sx / cell)) > 0) continue;
       ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + 0.6 * b) + ')';
       ctx.beginPath(); ctx.arc(sx, sy, 0.6 + 1.6 * b, 0, 7); ctx.fill();
     }
     var stops = [[253,230,138],[251,188,5],[245,158,11]];
-    ctx.shadowColor = 'rgba(251,188,5,.55)'; ctx.shadowBlur = 4 * S / 440;
+    if (!paper) { ctx.shadowColor = 'rgba(251,188,5,.55)'; ctx.shadowBlur = 4 * S / 440; }
     for (var j = 0; j < N; j++) {
       var off = j % 2 ? cell / 2 : 0;
       for (var i = 0; i < N; i++) {
-        var v = Math.pow(val(j, i) / 15, 1.6); if (!v) continue;
+        var raw = val(j, i) / 15; if (!raw) continue;
+        var v = paper ? 0.08 + 0.92 * Math.pow(1 - raw, 1.1) : Math.pow(raw, 1.6);
         var x = i * cell + cell / 2 + off, y = j * cell + cell / 2;
         var t = Math.min(0.999, 0.65 * x / S + 0.35 * y / S) * 2, a = stops[Math.floor(t)], z = stops[Math.floor(t) + 1], f = t - Math.floor(t);
         var boost = 0.35 + 0.8 * v, col = [0,1,2].map(function (q) { return Math.min(255, Math.round((a[q] + (z[q] - a[q]) * f) * boost + 40 * v)); });
-        ctx.fillStyle = 'rgb(' + col.join(',') + ')';
+        ctx.fillStyle = paper ? 'rgba(22,20,15,' + (0.35 + 0.65 * v) + ')' : 'rgb(' + col.join(',') + ')';
         ctx.beginPath(); ctx.arc(x, y, cell * 0.44 * Math.sqrt(v), 0, 7); ctx.fill();
       }
     }
-  })();
+  }
+  drawAvatar();
+  document.addEventListener('themechange', drawAvatar);
 </script>
