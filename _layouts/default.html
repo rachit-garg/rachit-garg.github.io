@@ -270,7 +270,8 @@ mark { background: none; color: var(--accent); }
 .nav-inner nav { display: flex; align-items: center; }
 .theme-toggle { margin-left: 22px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; font-size: 17px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; transition: transform .2s; }
 .theme-toggle:hover { transform: rotate(-20deg) scale(1.08); border-color: var(--accent); }
-html[data-theme="paper"] .theme-toggle { border: 1.5px solid var(--ink); background: var(--hl); box-shadow: 2px 2px 0 var(--ink); }
+html[data-theme="paper"] .theme-toggle { border: 1.5px solid var(--ink); background: #fff; box-shadow: 2px 2px 0 var(--ink); }
+html[data-theme="paper"] .theme-toggle:hover { background: var(--hl); }
 
 /* ════════ Highlighter & Pipelines (paper theme) ════════ */
 html[data-theme="paper"] { --bg: #FAF8F2; --bg-2: #F3EFE3; --card: #FFFFFF; --line: #E6DFCC; --text: #16140F; --muted: #6B6556;
