@@ -3,11 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'paper' && t !== 'universe') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'universe' : 'paper';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   {% seo %}
   {% feed_meta %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
 /* ── Theme ─────────────────────────────────────────────── */
 :root {
@@ -248,6 +255,89 @@ a { color: #8ab4f8; }
   .nav nav a:nth-child(2) { display: none; }
 }
 
+
+
+/* pipeline strip (both themes) */
+.pipe { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; margin: -32px 0 56px; color: var(--muted); }
+.pipe i { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--muted) 0 6px, transparent 6px 11px); position: relative; }
+.pipe i::after { content: "▸"; position: absolute; right: -4px; top: -9px; color: var(--muted); font-style: normal; font-size: 12px; }
+.pipe a { border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; background: var(--card); color: var(--text); white-space: nowrap; text-decoration: none; }
+.pipe a:hover { border-color: var(--accent); text-decoration: none; }
+@media (max-width: 760px) { .pipe { flex-wrap: wrap; } .pipe i { display: none; } }
+/* universe: highlights become yellow text */
+mark { background: none; color: var(--accent); }
+/* theme toggle */
+.nav-inner nav { display: flex; align-items: center; }
+.theme-toggle { margin-left: 22px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; font-size: 17px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; transition: transform .2s; }
+.theme-toggle:hover { transform: rotate(-20deg) scale(1.08); border-color: var(--accent); }
+html[data-theme="paper"] .theme-toggle { border: 1.5px solid var(--ink); background: var(--hl); box-shadow: 2px 2px 0 var(--ink); }
+
+/* ════════ Highlighter & Pipelines (paper theme) ════════ */
+html[data-theme="paper"] { --bg: #FAF8F2; --bg-2: #F3EFE3; --card: #FFFFFF; --line: #E6DFCC; --text: #16140F; --muted: #6B6556;
+  --accent: #F5C400; --accent-2: #1A57C8; --green: #1E8E3E; --hl: #FFE14D; --ink: #16140F;
+  --serif: "Fraunces", "Lora", Georgia, serif; }
+html[data-theme="paper"] body { background: var(--bg); background-image: radial-gradient(#e4dcc6 1px, transparent 1px); background-size: 22px 22px; }
+html[data-theme="paper"] body::before, html[data-theme="paper"] body::after { display: none; }
+html[data-theme="paper"] h1, html[data-theme="paper"] h2, html[data-theme="paper"] h3, html[data-theme="paper"] .post-title, html[data-theme="paper"] .stat b { font-family: var(--serif); letter-spacing: -0.015em; }
+html[data-theme="paper"] .nav { background: rgba(250,248,242,.9); border-bottom: 1.5px solid var(--ink); }
+html[data-theme="paper"] .nav::after { background: var(--hl); height: 4px; bottom: -5.5px; opacity: 1; }
+html[data-theme="paper"] .nav nav a { color: var(--ink); }
+html[data-theme="paper"] .nav nav a:hover, html[data-theme="paper"] .nav nav a.active { background: linear-gradient(transparent 55%, var(--hl) 55%); }
+html[data-theme="paper"] .prompt { color: var(--muted); }
+html[data-theme="paper"] .brand { color: var(--ink); }
+html[data-theme="paper"] .brand .cursor { color: var(--ink); background: var(--hl); padding: 0 2px; }
+html[data-theme="paper"] .eyebrow { color: var(--muted); }
+html[data-theme="paper"] mark, html[data-theme="paper"] .about-grid strong, html[data-theme="paper"] .job li strong, html[data-theme="paper"] .prose strong {
+  background: linear-gradient(transparent 50%, var(--hl) 50%, var(--hl) 92%, transparent 92%); color: inherit; padding: 0 .1em; }
+html[data-theme="paper"] .hero h1 { font-weight: 600; letter-spacing: -0.02em; }
+html[data-theme="paper"] .grad-text { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); }
+html[data-theme="paper"] .hero p.lead { color: #3d3a31; }
+html[data-theme="paper"] a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hl); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+html[data-theme="paper"] a:hover { background: var(--hl); text-decoration: none; }
+html[data-theme="paper"] .nav a, html[data-theme="paper"] .btn, html[data-theme="paper"] .brand, html[data-theme="paper"] a.title, html[data-theme="paper"] .back, html[data-theme="paper"] .pipe a, html[data-theme="paper"] .footer .links a { text-decoration: none; }
+html[data-theme="paper"] .btn { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 8px; }
+html[data-theme="paper"] .btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--ink); border-color: var(--ink); background: #fff; }
+html[data-theme="paper"] .btn.primary, html[data-theme="paper"] .btn.primary:hover { background: var(--hl); color: var(--ink); border: 1.5px solid var(--ink); }
+html[data-theme="paper"] .avatar { background: none; border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--hl), 10px 10px 0 1.5px var(--ink); }
+html[data-theme="paper"] .stats .stat { background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); }
+html[data-theme="paper"] .stats .stat:nth-child(n) { border-top: 1.5px solid var(--ink); }
+html[data-theme="paper"] .stats .stat:nth-child(n) b { -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink);
+  background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); display: inline-block; font-weight: 700; }
+html[data-theme="paper"] .stat span { color: var(--muted); }
+html[data-theme="paper"] section { border-top: 1.5px dashed #cfc6ad; }
+html[data-theme="paper"] h2 .num { color: var(--ink); background: var(--hl); padding: 2px 8px; border-radius: 4px; border: 1.5px solid var(--ink); font-size: 14px; vertical-align: 4px; }
+html[data-theme="paper"] .facts li { border-bottom: 1px dashed #d9d0b8; }
+html[data-theme="paper"] .facts li span:first-child { color: var(--muted); }
+html[data-theme="paper"] .timeline::before { background: repeating-linear-gradient(var(--ink) 0 6px, transparent 6px 10px); width: 2px; }
+html[data-theme="paper"] .job::before { background: #fff; border: 2px solid var(--ink); }
+html[data-theme="paper"] .job.current::before { background: var(--hl); border-color: var(--ink); box-shadow: none; }
+html[data-theme="paper"] .job .sub { color: #8a6d00; }
+html[data-theme="paper"] .job ul, html[data-theme="paper"] .card p, html[data-theme="paper"] .prose p, html[data-theme="paper"] .prose li { color: #2f2c24; }
+html[data-theme="paper"] .card, html[data-theme="paper"] .cards .card:nth-child(n):hover { background: #fff; border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+html[data-theme="paper"] .card:hover { transform: translate(-1px,-2px); box-shadow: 6px 6px 0 var(--hl), 6px 6px 0 1.5px var(--ink); }
+html[data-theme="paper"] .chip, html[data-theme="paper"] .chip.cyan, html[data-theme="paper"] .chip.green { background: #fff; color: var(--ink); border: 1px solid #cbbf9f; }
+html[data-theme="paper"] .chip:hover { background: var(--hl); }
+html[data-theme="paper"] .skills h4 { color: var(--muted); }
+html[data-theme="paper"] .tag { color: #8a6d00; }
+html[data-theme="paper"] .post-item { border-bottom: 1px dashed #d9d0b8; }
+html[data-theme="paper"] .post-item a.title { color: var(--ink); font-family: var(--serif); font-size: 22px; }
+html[data-theme="paper"] .post-item a.title:hover { background: linear-gradient(transparent 55%, var(--hl) 55%); color: var(--ink); }
+html[data-theme="paper"] .filters button { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); }
+html[data-theme="paper"] .filters button.on, html[data-theme="paper"] .filters button:hover { background: var(--hl); border-color: var(--ink); }
+html[data-theme="paper"] .search { background: #fff; border: 1.5px solid var(--ink); color: var(--ink); }
+html[data-theme="paper"] .prose code { background: #F3EFE3; border-color: #e0d7bf; color: var(--ink); }
+html[data-theme="paper"] .prose pre { background: var(--ink); color: #f5f1e3; border: none; }
+html[data-theme="paper"] .prose blockquote { background: #FFF6CC; border-left: 4px solid var(--hl); color: #3d3a31; }
+html[data-theme="paper"] .prose th { background: #FFF6CC; }
+html[data-theme="paper"] .prose th, html[data-theme="paper"] .prose td { border-color: #d9d0b8; }
+html[data-theme="paper"] .footer { border-top: 1.5px solid var(--ink); color: var(--muted); }
+html[data-theme="paper"] .footer .links a { color: var(--ink); }
+/* pipeline strip, paper */
+html[data-theme="paper"] .pipe i { background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 11px); }
+html[data-theme="paper"] .pipe i::after { color: var(--ink); }
+html[data-theme="paper"] .pipe a { border: 1.5px solid var(--ink); background: #fff; color: var(--ink); }
+html[data-theme="paper"] .pipe a:hover { background: var(--hl); border-color: var(--ink); }
+
   </style>
   <link rel="icon" href="{{ site.avatar }}">
 </head>
@@ -260,6 +350,7 @@ a { color: #8ab4f8; }
         <a href="{{ '/#experience' | relative_url }}">Experience</a>
         <a href="{{ '/#projects' | relative_url }}">Projects</a>
         <a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog' %}class="active"{% endif %}>Blog</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme" title="Switch theme"></button>
       </nav>
     </div>
   </header>
@@ -279,5 +370,19 @@ a { color: #8ab4f8; }
       </span>
     </div>
   </footer>
+  <script>
+    (function () {
+      var b = document.getElementById('theme-toggle'), root = document.documentElement;
+      function label() { b.textContent = root.getAttribute('data-theme') === 'paper' ? '🌙' : '☀️'; }
+      label();
+      b.addEventListener('click', function () {
+        var t = root.getAttribute('data-theme') === 'paper' ? 'universe' : 'paper';
+        root.setAttribute('data-theme', t);
+        try { localStorage.setItem('theme', t); } catch (e) {}
+        label();
+        document.dispatchEvent(new CustomEvent('themechange'));
+      });
+    })();
+  </script>
 </body>
 </html>
