@@ -19,7 +19,12 @@ title: Senior Data Engineer
       </div>
       <div class="status"><span class="dot"></span> Senior Data Engineer @ MathCo · {{ site.location }}</div>
     </div>
-    <div class="avatar-wrap"><img class="avatar" src="{{ site.avatar }}" alt="Photo of Rachit Garg"></div>
+    <div class="avatar-wrap">
+      <canvas class="avatar" id="avatar-canvas" width="440" height="440" role="img" aria-label="Dotted universe-style portrait of Rachit Garg"></canvas>
+      <script type="text/plain" id="avatar-grid">
+{% include avatar-grid.txt %}
+      </script>
+    </div>
   </div>
 
   <!-- ─── Impact numbers ───────────────────────────────── -->
@@ -160,3 +165,39 @@ title: Senior Data Engineer
   </section>
 
 </div>
+
+<script>
+  /* Draws the dotted "universe" portrait from a 64x64 brightness grid (0-f per dot). */
+  (function () {
+    var c = document.getElementById('avatar-canvas'); if (!c || !c.getContext) return;
+    var rows = document.getElementById('avatar-grid').textContent.trim().split(/\s+/);
+    var N = rows.length, S = c.width, ctx = c.getContext('2d'), cell = S / N;
+    ctx.fillStyle = '#070912'; ctx.fillRect(0, 0, S, S);
+    [[.15,.2,.55,'66,133,244',.38],[.85,.25,.5,'251,188,5',.28],[.8,.9,.5,'234,67,53',.2],[.12,.85,.45,'52,168,83',.22]].forEach(function (n) {
+      var g = ctx.createRadialGradient(n[0]*S, n[1]*S, 0, n[0]*S, n[1]*S, n[2]*S);
+      g.addColorStop(0, 'rgba(' + n[3] + ',' + n[4] + ')'); g.addColorStop(1, 'rgba(' + n[3] + ',0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    });
+    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function val(j, i) { var r = rows[Math.min(N-1, j)]; return r ? parseInt(r.charAt(Math.min(N-1, i)), 16) || 0 : 0; }
+    for (var k = 0; k < 260; k++) {
+      var sx = rnd() * S, sy = rnd() * S, b = Math.pow(rnd(), 3);
+      if (val(Math.floor(sy / cell), Math.floor(sx / cell)) > 0) continue;
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + 0.6 * b) + ')';
+      ctx.beginPath(); ctx.arc(sx, sy, 0.6 + 1.6 * b, 0, 7); ctx.fill();
+    }
+    var stops = [[253,230,138],[251,188,5],[245,158,11]];
+    ctx.shadowColor = 'rgba(251,188,5,.55)'; ctx.shadowBlur = 4 * S / 440;
+    for (var j = 0; j < N; j++) {
+      var off = j % 2 ? cell / 2 : 0;
+      for (var i = 0; i < N; i++) {
+        var v = Math.pow(val(j, i) / 15, 1.6); if (!v) continue;
+        var x = i * cell + cell / 2 + off, y = j * cell + cell / 2;
+        var t = Math.min(0.999, 0.65 * x / S + 0.35 * y / S) * 2, a = stops[Math.floor(t)], z = stops[Math.floor(t) + 1], f = t - Math.floor(t);
+        var boost = 0.35 + 0.8 * v, col = [0,1,2].map(function (q) { return Math.min(255, Math.round((a[q] + (z[q] - a[q]) * f) * boost + 40 * v)); });
+        ctx.fillStyle = 'rgb(' + col.join(',') + ')';
+        ctx.beginPath(); ctx.arc(x, y, cell * 0.44 * Math.sqrt(v), 0, 7); ctx.fill();
+      }
+    }
+  })();
+</script>
