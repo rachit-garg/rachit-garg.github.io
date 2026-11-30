@@ -1,0 +1,36 @@
+# ─────────────────────────────────────────────────────────────
+#  Site settings — edit these lines to change what the site shows
+# ─────────────────────────────────────────────────────────────
+title: Rachit Garg
+tagline: Senior Data Engineer · Big Data × GenAI
+description: >-
+  Senior Data Engineer with 8 years of experience building large-scale ETL
+  pipelines and data platforms, now working at the intersection of data
+  engineering and agentic AI. Notes, learnings and build logs.
+url: "https://rachit-garg.github.io"
+baseurl: ""
+author: Rachit Garg
+location: Gurugram, India
+
+# Profile links — leave a value empty ("") to hide that button
+github: rachit-garg
+linkedin: ""          # e.g. "rachit-garg" (just the part after linkedin.com/in/)
+email: ""             # e.g. "you@example.com"
+resume: ""            # link to a PDF, e.g. "/assets/Rachit_Garg_Resume.pdf"
+
+# Profile photo (uses your GitHub avatar; swap for "/assets/avatar.png" if you upload one)
+avatar: "https://github.com/rachit-garg.png?size=400"
+
+# ─────────────────────────────────────────────────────────────
+permalink: /blog/:year/:month/:day/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
